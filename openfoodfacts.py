@@ -2,6 +2,7 @@ import requests
 
 BASE_URL = "https://world.openfoodfacts.org/api/v0/product"
 
+
 def fetch_product_by_barcode(barcode):
     """
     Fetch product data from OpenFoodFacts API
@@ -11,17 +12,13 @@ def fetch_product_by_barcode(barcode):
 
     try:
         response = requests.get(url, timeout=5)
-
-        if response.status_code != 200:
-            return None
-
         data = response.json()
 
-        # Check if product exists
-        if data.get("status") != 1:
-            return None
+        # Check if API returned a valid product
+        product = data.get("product")
 
-        product = data.get("product", {})
+        if not product:
+            return None
 
         return {
             "barcode": barcode,
@@ -30,5 +27,10 @@ def fetch_product_by_barcode(barcode):
             "ingredients": product.get("ingredients_text", "Not available")
         }
 
+    except requests.exceptions.RequestException:
+        # Handles network errors (timeout, connection issues, etc.)
+        return None
+
     except Exception:
+        # Handles unexpected errors safely
         return None
