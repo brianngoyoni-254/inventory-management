@@ -18,7 +18,7 @@ A full-stack backend inventory management system built with **Flask**, featuring
 
 ---
 
-# 🏗️ Tech Stack
+# Tech Stack
 
 * Python 3.11+
 * Flask
